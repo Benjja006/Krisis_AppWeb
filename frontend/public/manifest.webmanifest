@@ -1,0 +1,14 @@
+{
+  "name": "KRISIS — Tu música, tu espacio",
+  "short_name": "KRISIS",
+  "description": "Biblioteca musical local y reproductor privado.",
+  "lang": "es-CL",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f8fb",
+  "theme_color": "#f8f8fb",
+  "icons": [
+    { "src": "/krisis-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

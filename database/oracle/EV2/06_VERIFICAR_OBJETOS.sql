@@ -1,0 +1,40 @@
+SET PAGESIZE 100
+SET LINESIZE 180
+COLUMN object_name FORMAT A38
+COLUMN object_type FORMAT A18
+COLUMN status FORMAT A12
+
+PROMPT === OBJETOS PL/SQL ===
+SELECT object_name, object_type, status
+  FROM user_objects
+ WHERE object_name IN (
+    'PR_ACTUALIZAR_PLAN_USUARIO',
+    'SP_REPORTE_USUARIOS_PREMIUM',
+    'FN_ES_USUARIO_ADULTO',
+    'FN_PORCENTAJE_USUARIOS_ACTIVOS',
+    'PKG_GESTION_USUARIOS',
+    'TRG_LIMPIAR_DATOS_USUARIO',
+    'TRG_PROTEGER_HISTORIAL_STREAM'
+ )
+ ORDER BY object_type, object_name;
+
+PROMPT === ERRORES DE COMPILACION ===
+SELECT name, type, line, position, text
+  FROM user_errors
+ ORDER BY name, sequence;
+
+PROMPT === CONTEO POR TIPO ===
+SELECT object_type, COUNT(*) AS cantidad
+  FROM user_objects
+ WHERE status = 'VALID'
+   AND object_name IN (
+    'PR_ACTUALIZAR_PLAN_USUARIO',
+    'SP_REPORTE_USUARIOS_PREMIUM',
+    'FN_ES_USUARIO_ADULTO',
+    'FN_PORCENTAJE_USUARIOS_ACTIVOS',
+    'PKG_GESTION_USUARIOS',
+    'TRG_LIMPIAR_DATOS_USUARIO',
+    'TRG_PROTEGER_HISTORIAL_STREAM'
+   )
+ GROUP BY object_type
+ ORDER BY object_type;
